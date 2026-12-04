@@ -6,11 +6,58 @@ hide:
   - toc
 ---
 
-Updated August, 2026
+Updated December, 2026
 
 ## What's in the Release Notes
 
 These release notes describe the new features and enhancements in each release of Omnissa IntelligenceSDK for Apple. (Sometimes called "IntelligenceSDK".) This page contains a summary of the new capabilities, issues that have been resolved, and known issues that have been reported in each release. Omnissa IntelligenceSDK for Apple is a set of tools allow iOS apps to send telemetry data to the Omnissa Intelligence backend. 
+
+
+
+## Omnissa IntelligenceSDK for Apple 26.11.0 Release - December 3, 2026
+
+**Note: If your app also uses Workspace ONE SDK, upgrading to this release of Intelligence SDK also requires upgrading [Workspace ONE SDK](https://developer.omnissa.com/ws1-uem-sdk-for-ios/) to [version 26.11](https://developer.omnissa.com/ws1-uem-sdk-for-ios/release-notes/) or later.**
+
+### Minimum Requirements
+
+- Devices running iOS 18.0 or iPadOS 18.0 or newer.
+- Workspace ONE SDK version 26.11.0 or newer is required for interoperability.
+- not supported:
+
+    - tvOS devices
+    - app extensions
+    - visionOS for Vision Pro devices
+
+### New Features
+
+- Logging improvements
+    - The Intelligence SDK's default log level is now **Verbose** (it was Warning before). Host apps that never call `WS1Intelligence.setLoggingLevel(_:)` will now see info and verbose messages in addition to errors and warnings.
+        - Intelligence SDK provides a public API, `WS1Intelligence.setLoggingLevel(_:)`, to change the logging level.
+            - When Workspace ONE SDK is present, the logging level can only be changed through the UEM log setting. Changing the log level through the IntelligenceSDK API, `WS1Intelligence.setLoggingLevel(_:)`, is a no-op.
+        - To keep the previous behavior, call `setLoggingLevel(.warning)` before starting the SDK.
+    - Debug level (`WS1IntelligenceLoggingLevelDebug`) and Verbose level (`WS1IntelligenceLoggingLevelVerbose`) are currently the same. If you call `setLoggingLevel(.debug)`, loggingLevel will be returned as `WS1IntelligenceLoggingLevelVerbose`.
+    - Added two new APIs to export and clear the logs collected by Intelligence SDK. `exportLogs(completion:)` writes the logs to a local text file that the app can share (email, Files, AirDrop and so on). `clearLogs(completion:)` purges the log files. Both work without Workspace ONE SDK and send nothing to UEM.
+        - `exportLogs(completion:)`
+            - Obj-C: `+ (void)exportLogsWithCompletion:(void (^)(NSURL * _Nullable fileURL, NSError * _Nullable error))completionHandler`
+            - Swift: `WS1Intelligence.exportLogs(completion: @escaping (URL?, Error?) -> Void)`
+            - Export never clears the logs. Call `clearLogs(completion:)` once you are done with the file, for example after the user has actually shared it.
+            - `Completion`: called on the main queue with the file URL. On failure it gets nil and an error: domain `WS1Intelligence` with code -1 when there are no logs, or a file error when the write fails.
+            - **Output:** `WS1IntelligenceSDK-Logs-<yyyyMMdd-HHmmss>.txt` file which is UTF-8 text. The file contains a header with SDK version, app ID and version, OS, and export time. We recommend deleting the file once the file export is completed.
+        - `clearLogs(completion:)`
+            - Obj-C: `+ (void)clearLogsWithCompletion:(void (^ _Nullable)(void))completionHandler`
+            - Swift: `WS1Intelligence.clearLogs(completion: (() -> Void)?)`
+            - Purges the log files. This action clears the host app's and other Omnissa SDK modules' logs, including anything written after a previous export.
+            - `Completion`: optional. Called on the main queue once the logs have been purged.
+- SPM Support
+    - IntelligenceSDK now supports SPM. A single product IntelligenceSDK supports both macOS and iOS as a dynamic framework.
+
+### Resolved Issues
+
+- None
+
+### Known Issues
+
+- None
 
 
 
