@@ -50,7 +50,6 @@ These release notes describe the new features and enhancements in each release o
             - `Completion`: optional. Called on the main queue once the logs have been purged.
 - SPM Support
     - IntelligenceSDK now supports SPM. A single product IntelligenceSDK supports both macOS and iOS as a dynamic framework.
-- TelemetrySDK is updated to 0.39.0, which has Swift Package Manager (SPM) Support.
 
 ### Resolved Issues
 
