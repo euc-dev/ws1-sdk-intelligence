@@ -10,6 +10,9 @@ hide:
 
 To integrate the Android Intelligence SDK into your application, you will need to pull the SDK artifacts from our Github Maven repository. This is a public repository, however currently Github credentials are still required to be provided.
 
+!!!Note
+    Starting with version 26.11.0, the Intelligence SDK requires `minSdk` 26 (Android 8.0) or higher.
+
 ```JAVA
 // App level Build.Gradle Configuration
 
@@ -33,7 +36,7 @@ android {
     }
 }
 
-def ws1IntelSdkVersion = "26.8.2"
+def ws1IntelSdkVersion = "26.11.0"
 
 dependencies {
     // Declare a dependency on the Intelligence SDK
@@ -82,7 +85,7 @@ IntelligenceSDK using the following structure:
         }
    }
    
-    def ws1IntelSdkVersion = "26.8.2"
+    def ws1IntelSdkVersion = "26.11.0"
    
    dependencies {
        // Declare a dependency on the Intelligence SDK
@@ -129,10 +132,10 @@ android {
     }
 }
 
-def ws1IntelSdkVersion = "26.8.2"
+def ws1IntelSdkVersion = "26.11.0"
 
-// NOTE: We do not support WS1 SDK versions lower than 26.09.
-def ws1SdkVersion = "26.09"
+// NOTE: We do not support WS1 SDK versions lower than 26.11.
+def ws1SdkVersion = "26.11"
 
 dependencies {
     // Declare a dependency on the Intelligence SDK
@@ -147,7 +150,7 @@ dependencies {
 
 !!!Note
     Additional steps may be necessary to integrate the Workspace ONE SDK itself than what is shown above, please refer to Workspace ONE SDK specific integration documentation for that product. 
-    Futhermore, we do not support versions of the Workspace ONE SDK lower than 26.09.
+    Furthermore, we do not support versions of the Workspace ONE SDK lower than 26.11.
 
 ### Enabling Workspace ONE Authenticated Tenant Region Reporting
 

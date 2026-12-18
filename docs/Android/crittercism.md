@@ -607,7 +607,7 @@ public static void telemetryOptOut()
 
 ## Setting Log Verbosity of Omnissa Intelligence SDK
 
-By default, Omnissa Intelligence SDK prints a few messages to the device logcat that may be useful to verify that Omnissa Intelligence SDK is initialized and properly working. You can tune the amount of log messages that Omnissa Intelligence displays.
+Omnissa Intelligence SDK logs through the Workspace ONE logger. When the Workspace ONE SDK is present, it controls the log level and `setLoggingLevel` has no effect.
 
 ### getLoggingLevel ()
 
@@ -617,13 +617,13 @@ By default, Omnissa Intelligence SDK prints a few messages to the device logcat 
 public static LoggingLevel getLoggingLevel ()
 ```
 
-The current logging level of the verbosity of log messages of Omnissa Intelligence SDK.
+The current Workspace ONE logger level.
 
 Logging Level Constants
 
 ## setLoggingLevel (loggingLevel)
 
-Set the logging level to tune the verbosity of log messages of Omnissa Intelligence. The default value is Crittercism.LoggingLevel.Warning.
+Set the Workspace ONE logger level. Ignored when the Workspace ONE SDK is present.
 
 See Logging Level Constants
 
@@ -647,22 +647,50 @@ Enum used to describe Omnissa Intelligence SDK logging level.
 
 ```JAVA
 public enum LoggingLevel {
-    Silent,
-    Error,
-    Warning,
-    Info,
-    Debug }
+    SILENT,
+    ERROR,
+    WARNING,
+    INFO,
+    DEBUG,
+    VERBOSE }
 ```
 
 **Constants**
 
 |   |   |
 | --- | --- |
-| Crittercism.LoggingLevel.Silent | Turns off all log messages from Omnissa Intelligence SDK. |
-| Crittercism.LoggingLevel.Error | Only print errors form Omnissa Intelligence SDK. An error is an unexpected event that will result not capturing important data. |
-| Crittercism.LoggingLevel.Warning | Only print warnings from Omnissa Intelligence SDK. |
-| Crittercism.LoggingLevel.Info | (Default) Print more verbose info logs. |
-| Crittercism.LoggingLevel.Debug | The most verbose level of logging, used to print Omnissa Intelligence SDK debug logs. |
+| Crittercism.LoggingLevel.SILENT | Turns off all log messages from Omnissa Intelligence SDK. |
+| Crittercism.LoggingLevel.ERROR | Only print errors from Omnissa Intelligence SDK. An error is an unexpected event that will result not capturing important data. |
+| Crittercism.LoggingLevel.WARNING | Print warnings and errors from Omnissa Intelligence SDK. |
+| Crittercism.LoggingLevel.INFO | Print info logs, warnings, and errors. |
+| Crittercism.LoggingLevel.DEBUG | The most verbose level of logging, used to print Omnissa Intelligence SDK debug logs. |
+| Crittercism.LoggingLevel.VERBOSE | Applied as `DEBUG`. |
+
+### getLogFile (callback)
+
+Export the retained SDK logs as a single plain-text file. With the Workspace ONE SDK present, the file contains the Workspace ONE SDK logs; otherwise, your app's logs.
+
+**Declaration**
+
+```JAVA
+public static void getLogFile(@NonNull CrittercismCallback<File> callback)
+```
+
+**Parameters**
+
+|   |   |
+| --- | --- |
+| callback | Must not be null. Called once on a background thread. The file is `null` if there are no logs, the device has not been unlocked since boot, or the export fails. |
+
+The file is written to the app cache directory; copy it inside the callback if you need to keep it.
+
+```JAVA
+Crittercism.getLogFile(file -> {
+  if (file != null) {
+    // Copy or share the file here.
+  }
+});
+```
 
 
 ## setPrivacyConfiguration(privacyConfig, telemetryFeature)

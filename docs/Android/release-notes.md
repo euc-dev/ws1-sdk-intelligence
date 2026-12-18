@@ -9,11 +9,64 @@ hide:
 
 ---
 
-Updated on 10/23/2026
+Updated on 12/18/2026
 
 What's in the Release Notes
 
 Omnissa Intelligence SDK for Android Release Notes describe the new features and enhancements in each release. This page contains a summary of the new capabilities, issues that have been resolved, and known issues that have been reported in each release. 
+
+## Omnissa Intelligence SDK 26.11.0 for Android - December 18, 2026
+
+### Minimum Requirements
+
+- Android 8.0 or later
+- API Level 26 or later
+- Workspace ONE UEM Console 2402+
+- Workspace ONE SDK Version 26.11+
+- Android Studio with the Gradle Android Build System (Gradle) 8.10.0 or later
+
+### New Features
+
+#### New DEX Telemetry Attributes
+
+- **Cellular Signal Strength** (Network Entity)
+    - Name: `cellular_signal_strength_dbm`
+    - Value: Cellular signal strength of the device, in dBm. Null if unavailable or permissions are not granted.
+
+#### Log Export API
+
+Added `Crittercism.getLogFile` to export the retained SDK logs as a single plain-text file.
+
+```java
+Crittercism.getLogFile(file -> {
+  if (file != null) {
+    // Copy or share the file here.
+  }
+});
+```
+
+- With the Workspace ONE SDK present, the file contains the Workspace ONE SDK logs; otherwise, your app's logs.
+- The callback must not be null and is called once on a background thread. The file is `null` if there are no logs, the device has not been unlocked since boot, or the export fails.
+- The file is written to the app cache directory; copy it inside the callback if you need to keep it. Exporting does not delete the logs.
+
+#### Cryptography Library Updates
+
+- Updated to consume **OpenSSL 3.5.9 libraries.**
+
+### Enhancements
+
+- SDK logging now goes through the Workspace ONE logger (`com.ws1:ws1-android-logger`), which owns the log level.
+    - With the Workspace ONE SDK present, `Crittercism.setLoggingLevel` is ignored; otherwise it sets the Workspace ONE logger level (`VERBOSE` is applied as `DEBUG`).
+    - `Crittercism.getLoggingLevel()` returns the Workspace ONE logger level.
+- Added diagnostic logging (`INFO` or higher) for key SDK flows so they appear in exported logs.
+- Improved authentication state handling for more reliable task queuing and synchronization.
+- Compile SDK version has been increased to 37 from 36. Target SDK version remains 36.
+- Kotlin version has been upgraded to 2.4.20.
+
+### Breaking Changes
+
+- Minimum supported version is now Android 8.0 (API Level 26), up from API Level 24. Set `minSdk` to 26 or higher before upgrading.
+- The default log level is now the Workspace ONE logger default (previously `INFO`).
 
 ## Omnissa Intelligence SDK 26.8.2 for Android - October 23, 2026
 
