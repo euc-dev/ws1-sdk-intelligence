@@ -21,7 +21,7 @@ Omnissa Intelligence SDK for Android Release Notes describe the new features and
 
 - Android 8.0 or later
 - API Level 26 or later
-- Workspace ONE UEM Console 2402+
+- Workspace ONE UEM Console 2410+
 - Workspace ONE SDK Version 26.11+
 - Android Studio with the Gradle Android Build System (Gradle) 8.10.0 or later
 
@@ -74,7 +74,7 @@ Crittercism.getLogFile(file -> {
 
 - Android 7.0 or later
 - API Level 24 or later
-- Workspace ONE UEM Console 2402+
+- Workspace ONE UEM Console 2410+
 - Workspace ONE SDK Version 26.09+
 - Android Studio with the Gradle Android Build System (Gradle) 8.10.0 or later
 

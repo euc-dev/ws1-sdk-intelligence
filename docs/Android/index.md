@@ -18,7 +18,7 @@ Release Notes can be viewed [here](release-notes.md).
 
 - Android 8.0 or later
 - API Level 26 or later
-- Workspace ONE UEM Console 2402 or later
+- Workspace ONE UEM Console 2410 or later
 - Workspace ONE SDK Version 26.11 or later (if your app uses the Workspace ONE SDK)
 - Android Studio with the Gradle Android Build System (Gradle) 8.10.0 or later
 
